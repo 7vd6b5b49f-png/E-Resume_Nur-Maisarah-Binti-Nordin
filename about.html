@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    
+    <style>
+        /* --- General and Navigation Styles --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #E8E8E8;
+        }
+        header {
+            background-color: #ffffff;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+        nav a:hover {
+            color: #007bff;
+        }
+        nav a.active {
+            color: #007bff;
+            font-weight: bold;
+        }
+        
+        /* --- New Layout Styles (Side-by-Side) --- */
+        .main-content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .profile-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .resume-image-space {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border: 2px dashed #ccc;
+            text-align: center;
+            min-height: 700px; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        
+        .resume-image-space img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            display: block;
+            border-radius: 8px;
+            cursor: zoom-in;
+        }
+        
+        /* Styles for the Profile Details Table */
+        .profile-table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #fff;
+        }
+        .profile-table th, .profile-table td {
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            text-align: left;
+        }
+        .profile-table th {
+            background-color: #87ceeb;
+            color: #333;
+            text-align: center;
+        }
+        
+        /* Cell styles for Photo and Experience content */
+        .profile-photo-cell {
+            width: 35%;
+            max-width: 150px;
+            padding: 0;
+            border: none;
+        }
+        .profile-photo-cell img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom-left-radius: 10px;
+            cursor: zoom-in;
+        }
+        .experience-content-cell {
+            width: 65%;
+            padding-left: 15px;
+            vertical-align: top;
+            border-top-right-radius: 10px; 
+            border-bottom-right-radius: 10px;
+        }
+        
+        .profile-list ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            margin: 0;
+        }
+        .profile-list li {
+            padding: 5px 0;
+        }
+
+        .video-cell {
+            padding: 15px;
+            text-align: center;
+        }
+        .video-cell video {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 15px 20px;
+            background-color: #ffffff;
+            border-top: 1px solid #ccc;
+            text-align: center;
+            font-size: 0.9em;
+            color: #555;
+        }
+        .footer-info {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+        .footer-info p {
+            margin: 5px 0;
+        }
+        .last-updated {
+            font-style: italic;
+            color: #777;
+        }
+        
+        #imageModal .modal-content {
+            background-color: transparent;
+            border: none;
+        }
+        #imageModal .modal-body {
+            text-align: center;
+            cursor: zoom-out;
+        }
+        #modalImage {
+            max-width: 100%;
+            max-height: 80vh;
+            display: block;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .main-content-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .profile-container, .resume-image-space {
+                max-width: 100%;
+            }
+            .profile-table td {
+                width: 100%;
+                max-width: 100%;
+                display: block;
+            }
+            .profile-photo-cell img {
+                 border-radius: 10px 10px 0 0;
+            }
+            .experience-content-cell {
+                border-radius: 0 0 10px 10px;
+            }
+        }
+        @media (max-width: 500px) {
+            .footer-info p {
+                display: block; 
+                line-height: 1.4;
+            }
+        }
+    </style>
+
+    <style>
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        z-index: 1000;
+    }
+
+    body {
+        margin-top: 90px;
+    }
+    </style>
+
+</head>
+<body>
+    <header>
+        <div class="logo">About Me</div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="education.html">Education</a>
+            <a href="skills.html">Skills</a>
+            <a href="contact.html">Contacts</a>
+            <a href="achievement.html">Achievement</a>
+        </nav>
+        <div class="icons"></div>
+    </header>
+
+    <div class="main-content-wrapper">
+<div class="profile-container">
+
+<!-- ===== TABLE ATAS: PHOTO + NAME ===== -->
+<table class="profile-table" width="100%" cellspacing="0" cellpadding="10">
+
+<tr>
+<th colspan="2" style="background-color:#87ceeb; text-align:center;">My Experience</th>
+</tr>
+
+<tr>
+<td colspan="2">
+    <table align="center">
+        <tr>
+            <td>
+                <img src="1.jpg" width="120" alt="Profile Photo">
+            </td>
+            <td style="padding-left:15px;">
+                <b>Nur Maisarah Binti Nordin</b><br>
+                Bachelor of Information Science (Hons.) Library Management
+            </td>
+        </tr>
+    </table>
+</td>
+</tr>
+
+<!-- ===== Social Media ===== -->
+<tr>
+<th colspan="2" style="background-color: #87ceeb; text-align: center;">Social Media</th>
+</tr>
+
+<tr>
+<td colspan="2" align="center">
+    <p>Hey it's me! Check me out on:</p>
+    <ul style="list-style:none; padding:0;">
+        <li><a href="https://www.instagram.com/maisrhndn_?igsh=d29yMXZoeWNjeTlt&utm_source=qr" target="_blank">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@msrhndn_?_r=1&_t=ZS-923IPv8H7SC" target="_blank">TikTok</a></li>
+        <li><a href="https://www.linkedin.com/in/nur-maisarah-569a8538b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">LinkedIn</a></li>
+    </ul>
+</td>
+</tr>
+
+</table>
+
+<br>
+
+<!-- ===== TABLE BAWAH: ACHIEVEMENTS + WORK EXPERIENCE ===== -->
+<table class="profile-table" width="100%" cellspacing="0" cellpadding="10">
+
+<tr>
+
+<td class="experience-content-cell" style="vertical-align: top; width:50%;">
+
+<b>ACHIEVEMENTS &amp; LEADERSHIP</b>
+<br><br>
+
+<ul style="list-style-type: disc; padding-left: 20px;">
+
+<li><b>AJK Multimedia</b>, Malaysian Library Annual Conference, Al-Bukhary, Kedah 
+– Managed the program’s social media platforms and assisted in promoting the event.</li>
+
+<br>
+
+<li><b>Exco of Marketing and Publicity</b>, Book Publishing Project (IML577)
+– Led a student team in planning, editing, and producing an academic publication.</li>
+
+<br>
+
+<li><b>Exco of Technical &amp; Logistics</b>, SULAM Project (UiTM)
+– Managed technical setup, event logistics, and ensured smooth project operations.</li>
+
+<br>
+
+<li><b>AJK Activity</b>, Club Sejarah &amp; Warisan, Explorance Around the ASEAN UiTM Programme
+– Assisted in organizing heritage-based exploration events.</li>
+
+</ul>
+
+</td>
+
+<td class="experience-content-cell" style="vertical-align: top; width:50%;">
+
+<b>WORK EXPERIENCE</b>
+<br><br>
+
+<b>Teaching Assistant</b><br>
+Full Time Teacher | July 2024 - September 2024
+<ul style="list-style-type: disc; padding-left: 20px;">
+<li>Planned and delivered engaging lessons.</li>
+<li>Monitored student progress.</li>
+<li>Utilized Microsoft Office.</li>
+<li>Collaborated with colleagues.</li>
+<li>Adapted teaching strategies.</li>
+</ul>
+
+<br>
+
+<b>Security Guard</b><br>
+SK Bukit Sagu | July - September 2023
+<ul style="list-style-type: disc; padding-left: 20px;">
+<li>Maintained school safety.</li>
+<li>Checked visitors.</li>
+<li>Handled emergencies.</li>
+<li><b>Skills:</b> Responsibility, reliability.</li>
+</ul>
+
+<br>
+
+<b>Part-Time Sales Assistant</b><br>
+BHP Petrol Cashier | 2021
+<ul style="list-style-type: disc; padding-left: 20px;">
+<li>Customer service.</li>
+<li>Handled transactions.</li>
+<li>Stock management.</li>
+<li><b>Skills:</b> Teamwork, communication.</li>
+</ul>
+</td>
+
+</tr>
+
+</table>
+
+</div>
+</div>
+
+
+            </table>
+        </div>
+
+        <div class="resume-image-space">
+            <h2>MY RESUME</h2>
+            <a href="#" data-toggle="modal" data-target="#imageModal" data-imgsrc="resume.jpg">
+                <img src="resume.jpg" alt="A4 Resume">
+            </a>
+        </div>
+
+    </div> <!-- end main-content-wrapper -->
+
+    <footer>
+        <div class="footer-info">
+            <p>
+                🌐 Recommended: Latest Chrome, Firefox, or Edge |
+                🖥️ Resolution: 1280x720 or higher
+            </p>
+            <p class="last-updated">
+                📅 Last Updated: 06 December 2025
+            </p>
+        </div>
+        <center>
+            <p>&copy; 2025 Nur Maisarah. Copyright. All rights reserved.</p>
+        </center>
+    </footer>
+
+</body>
+</html>
